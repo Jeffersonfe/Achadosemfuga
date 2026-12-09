@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Todos os achados — Achados em Fuga</title>
+<meta name="description" content="Todos os achados do @achadosemfuga em um só lugar: cada produto tem um número. Achou o número no post, achou o link aqui." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#16233f; --navy-2:#1b2a4e; --mustard:#f2a900; --mustard-dark:#d18f00;
+  --bg:#f4f4f2; --surface:#ffffff; --surface-2:#ececea; --ink:#17150f;
+  --ink-soft:#57544a; --line:#ddd9cf; --green:#177245;
+  --shadow:0 10px 30px rgba(23,21,15,.10); --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --surface:#1d1c1a; --surface-2:#282623; --ink:#f5f2ec;
+    --ink-soft:#b3afa4; --line:#35322d; --green:#4cc084; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 56px}
+header{padding:34px 0 6px;text-align:center}
+.badge{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:var(--mustard);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:2rem;box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--mustard)}
+h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:2rem;line-height:1.05;letter-spacing:-.01em;margin:0 0 4px;text-transform:uppercase}
+h1 .fuga{color:var(--mustard-dark)}
+.handle{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink-soft);text-decoration:none;padding:6px 10px;border-radius:999px}
+.handle:hover{color:var(--navy);background:var(--surface)}
+.tagline{margin:8px auto 0;max-width:42ch;color:var(--ink-soft);font-size:1rem;font-weight:600}
+.tagline strong{color:var(--ink)}
+.how{margin:22px 0 0;background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px}
+.how h2{font-family:"Archivo",sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;font-weight:600}
+.how .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mustard);color:var(--navy);font-family:"Archivo",sans-serif;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.how code{font-family:"Archivo",sans-serif;font-weight:900;background:var(--mustard);color:var(--navy);padding:1px 8px;border-radius:7px;font-size:.9em;white-space:nowrap}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:18px 0 10px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;width:100%;min-height:48px}
+.search input::placeholder{color:var(--ink-soft);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font:inherit;font-weight:800;font-size:.86rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{margin:14px 2px 0;font-size:.88rem;font-weight:700;color:var(--ink-soft)}
+.count strong{color:var(--ink)}
+.list{display:grid;gap:16px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card-top{background:var(--navy);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.card-top .code{flex:none;width:64px;height:64px;border-radius:16px;background:var(--mustard);color:var(--navy);font-family:"Archivo",sans-serif;font-weight:900;font-size:1.35rem;display:flex;align-items:center;justify-content:center}
+.card-top .cat{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);margin:0 0 2px}
+.card-top h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.15rem;line-height:1.2;margin:0}
+.card-body{padding:16px 18px 18px}
+.card-desc{margin:0 0 12px;color:var(--ink-soft);font-size:.95rem;font-weight:600}
+.rating{font-size:.9rem;font-weight:700;color:var(--ink-soft);margin:0 0 14px}
+.rating strong{color:var(--ink)}
+.prices{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.old{color:var(--ink-soft);text-decoration:line-through;font-weight:700;font-size:.98rem}
+.now{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--ink)}
+.now small{font-size:1rem;font-weight:800}
+.off{background:#fdf0d5;color:#8a5a00;font-weight:900;font-size:.88rem;padding:4px 10px;border-radius:999px}
+@media (prefers-color-scheme: dark){ .off{color:var(--mustard)} }
+.actions{display:flex;gap:10px}
+.buy{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--mustard);color:var(--navy);text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.02rem;border-radius:14px;padding:14px 16px;min-height:52px}
+.buy:hover{background:var(--mustard-dark);color:#fff}
+.copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;min-width:52px}
+.copy.done{border-color:var(--green);color:var(--green)}
+.card-meta{margin:12px 0 0;font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.empty{display:none;text-align:center;padding:38px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);font-weight:700}
+.empty strong{display:block;color:var(--ink);font-family:"Archivo",sans-serif;font-size:1.1rem;margin-bottom:4px}
+.empty.show{display:block}
+footer{margin-top:34px;text-align:center;color:var(--ink-soft);font-size:.85rem;font-weight:600}
+footer .foot-brand{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;color:var(--ink);letter-spacing:.02em}
+footer p{margin:6px auto 0;max-width:46ch}
+@media (min-width:560px){ h1{font-size:2.4rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge" aria-hidden="true">%</div>
+    <h1>Achados em <span class="fuga">Fuga</span></h1>
+    <a class="handle" href="https://www.instagram.com/achadosemfuga" target="_blank" rel="noopener">@achadosemfuga</a>
+    <p class="tagline">Todos os achados em um só lugar. <strong>Cada achado tem um número</strong> — é por ele que você encontra o link aqui.</p>
+  </header>
+
+  <section class="how" aria-label="Como encontrar um produto">
+    <h2>Viu um produto no post ou no reel?</h2>
+    <ol>
+      <li><span class="n">1</span><span>Repare no número do achado na legenda — por exemplo, <code>#001</code>.</span></li>
+      <li><span class="n">2</span><span>Procure o mesmo número na lista aqui embaixo (ou digite na busca).</span></li>
+      <li><span class="n">3</span><span>Toque em <strong>Comprar na Shopee</strong> e garanta antes que o preço suba.</span></li>
+    </ol>
+  </section>
+
+  <div class="tools">
+    <label class="search">
+      <input id="q" type="search" inputmode="search" placeholder="Buscar pelo número ou nome — ex.: 001, picador…" aria-label="Buscar achado pelo número ou nome" />
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <main>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty">
+      <strong>Nenhum achado por aqui</strong>
+      Nada bate com essa busca ou categoria. Limpe a busca para ver todos os achados.
+    </div>
+  </main>
+
+  <footer>
+    <span class="foot-brand">Achados em Fuga</span>
+    <p>Preços conferidos em 9 de dezembro de 2026. Ofertas da Shopee são por tempo limitado: o valor pode mudar ou o produto esgotar a qualquer momento.</p>
+  </footer>
+</div>
+
+<script>
+// Para adicionar um produto novo: copie um bloco desta lista e coloque-o no
+// topo, trocando número, nome, preços, avaliação e o link de afiliado.
+// A busca, as categorias e a contagem se atualizam sozinhas.
+var PRODUCTS = [
+  {
+    code: "007",
+    name: "Arranjo c/ 3 Trepadeira Folha de HERA + Vaso Trançado Marrom",
+    desc: "Arranjo decorativo com 3 trepadeiras de folhas de hera em vaso trançado marrom: verde o ano todo, sem regar nem fazer manutenção, para dar vida a prateleiras, mesas e cantinhos da casa.",
+    category: "Casa",
+    price: 17.99, oldPrice: 35.00, rating: "4,7", reviews: "100 mil+ vendidos",
+    url: "https://s.shopee.com.br/5LE7Hu3JzR", added: "9 de dez. de 2026"
+  },
+  {
+    code: "006",
+    name: "Fatiador Profissional Multifuncional de Aço Inoxidável 16 em 1 para Vegetais/Frutas/Legumes",
+    desc: "Fatiador 16 em 1 com lâminas de aço inoxidável intercambiáveis para fatiar, picar em cubos, ralar e cortar vegetais, frutas e legumes — o preparo da refeição pronto em uma fração do tempo.",
+    category: "Cozinha",
+    price: 29.99, oldPrice: 79.00, rating: "4,8", reviews: "100 mil+ vendidos",
+    url: "https://s.shopee.com.br/1gKov7iPSZ", added: "9 de dez. de 2026"
+  },
+  {
+    code: "005",
+    name: "Conjunto de Academia Feminino Short com Bolso Zero Transparência e Cintura Alta + Top com Forro Duplo",
+    desc: "Conjunto fitness com short de cintura alta, bolso lateral para o celular e tecido zero transparência, mais top com forro duplo para treinar com segurança e conforto. Preço a partir de R$ 49,90, conforme cor e tamanho.",
+    category: "Moda Fitness",
+    price: 49.90, oldPrice: 79.90, rating: "4,9", reviews: "12,7 mil avaliações · 30 mil+ vendidos",
+    pricePrefix: "a partir de ",
+    url: "https://s.shopee.com.br/1157jQ4aeK", added: "9 de dez. de 2026"
+  },
+  {
+    code: "004",
+    name: "Kit Tapete Cozinha Passadeira Jogo Tear 3 Peças",
+    desc: "Jogo de tapetes de tear com 3 peças — uma passadeira e dois tapetes menores — para proteger o piso em frente à pia e ao fogão e deixar a cozinha combinando.",
+    category: "Casa",
+    price: 18.88, oldPrice: 42.00, rating: "4,5", reviews: "22,6 mil avaliações · 50 mil+ vendidos",
+    url: "https://s.shopee.com.br/qlh0RMwSL", added: "8 de dez. de 2026"
+  },
+  {
+    code: "003",
+    name: "Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha",
+    desc: "Pegador e escorredor em um só utensílio de aço inox: pega a fritura direto da panela e já escorre o excesso de óleo pela tela, sem precisar de escumadeira separada.",
+    category: "Cozinha",
+    price: 12.80, oldPrice: 58.00, rating: "4,8", reviews: "9,9 mil avaliações",
+    url: "https://s.shopee.com.br/7pvRKQZd3A", added: "8 de dez. de 2026"
+  },
+  {
+    code: "002",
+    name: "Fone de Ouvido Bluetooth TWS E6s / A6s Sem Fio Intra-auricular com Microfone",
+    desc: "Fone sem fio intra-auricular com microfone e estojo de carregamento: compacto, leve e pronto para música, vídeos e chamadas no dia a dia.",
+    category: "Áudio",
+    price: 16.88, oldPrice: 100.00, rating: "4,7", reviews: "",
+    url: "https://s.shopee.com.br/AAJM5ihP4i", added: "8 de dez. de 2026"
+  },
+  {
+    code: "001",
+    name: "Picador de Alimentos Elétrico 2L/3L",
+    desc: "Moedor de carne, mixer e processador em um só: tigela de inox, lâminas afiadas e motor potente para carne, alho, legumes e temperos.",
+    category: "Cozinha",
+    price: 74.98, oldPrice: 169.99, rating: "4,8", reviews: "68,4 mil avaliações",
+    url: "https://s.shopee.com.br/7pvRIWM6vB", added: "8 de dez. de 2026"
+  }
+];
+
+var listEl = document.getElementById("list");
+var emptyEl = document.getElementById("empty");
+var countEl = document.getElementById("count");
+var chipsEl = document.getElementById("chips");
+var qEl = document.getElementById("q");
+var activeCat = "Todos";
+
+function fmt(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function cardHTML(p){
+  var off = Math.round((1 - p.price / p.oldPrice) * 100);
+  var price = (p.pricePrefix ? "<small>" + esc(p.pricePrefix) + "</small>" : "") + fmt(p.price);
+  return '' +
+  '<article class="card" data-code="' + p.code + '">' +
+    '<div class="card-top"><span class="code">#' + p.code + '</span><div>' +
+      '<p class="cat">' + esc(p.category) + ' · Achado #' + p.code + '</p>' +
+      '<h3>' + esc(p.name) + '</h3></div></div>' +
+    '<div class="card-body">' +
+      '<p class="card-desc">' + esc(p.desc) + '</p>' +
+      '<p class="rating">★ <strong>' + p.rating + '</strong>' + (p.reviews ? ' · ' + esc(p.reviews) + ' na Shopee' : ' na Shopee') + '</p>' +
+      '<div class="prices"><span class="old">' + fmt(p.oldPrice) + '</span>' +
+      '<span class="now">' + price + '</span><span class="off">−' + off + '%</span></div>' +
+      '<div class="actions">' +
+        '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener sponsored">Comprar na Shopee ↗</a>' +
+        '<button class="copy" type="button" data-copy="' + p.url + '" aria-label="Copiar link do achado #' + p.code + '">Copiar</button>' +
+      '</div>' +
+      '<p class="card-meta">Adicionado em ' + p.added + ' · Link #' + p.code + '</p>' +
+    '</div></article>';
+}
+
+function buildChips(){
+  var cats = ["Todos"];
+  PRODUCTS.forEach(function(p){ if (cats.indexOf(p.category) === -1) cats.push(p.category); });
+  chipsEl.innerHTML = cats.map(function(c){
+    return '<button class="chip" type="button" data-cat="' + c + '" aria-pressed="' + (c === activeCat) + '">' + c + '</button>';
+  }).join("");
+  Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(btn){
+    btn.addEventListener("click", function(){ activeCat = btn.getAttribute("data-cat"); buildChips(); render(); });
+  });
+}
+
+function render(){
+  var q = norm(qEl.value).replace("#", "").trim();
+  var shown = PRODUCTS.filter(function(p){
+    var catOk = activeCat === "Todos" || p.category === activeCat;
+    if (!catOk) return false;
+    if (!q) return true;
+    return norm(p.code + " " + p.name + " " + p.category + " " + p.desc).indexOf(q) !== -1;
+  });
+  listEl.innerHTML = shown.map(cardHTML).join("");
+  emptyEl.classList.toggle("show", shown.length === 0);
+  countEl.innerHTML = shown.length === PRODUCTS.length
+    ? "<strong>" + PRODUCTS.length + " achados</strong> no ar, do mais recente para o mais antigo"
+    : "<strong>" + shown.length + "</strong> de " + PRODUCTS.length + " achados aparecendo";
+  Array.prototype.forEach.call(listEl.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){ copyLink(btn); });
+  });
+}
+
+function copyLink(btn){
+  var url = btn.getAttribute("data-copy");
+  var done = function(){
+    var original = btn.textContent;
+    btn.classList.add("done"); btn.textContent = "Copiado";
+    setTimeout(function(){ btn.classList.remove("done"); btn.textContent = original; }, 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url); done(); });
+  } else { fallbackCopy(url); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+qEl.addEventListener("input", render);
+buildChips();
+render();
+</script>
+</body>
+</html>
