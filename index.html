@@ -21,9 +21,12 @@
     --ink-soft:#b3afa4; --line:#35322d; --green:#4cc084; --shadow:0 10px 30px rgba(0,0,0,.45); }
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 a{color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 18px 56px}
+
+/* ---------- Hero ---------- */
 header{padding:34px 0 6px;text-align:center}
 .badge{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:var(--mustard);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:2rem;box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--mustard)}
 h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:2rem;line-height:1.05;letter-spacing:-.01em;margin:0 0 4px;text-transform:uppercase}
@@ -32,27 +35,50 @@ h1 .fuga{color:var(--mustard-dark)}
 .handle:hover{color:var(--navy);background:var(--surface)}
 .tagline{margin:8px auto 0;max-width:42ch;color:var(--ink-soft);font-size:1rem;font-weight:600}
 .tagline strong{color:var(--ink)}
-.how{margin:22px 0 0;background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px}
-.how h2{font-family:"Archivo",sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+
+/* ---------- Destaque: o achado mais recente ---------- */
+.feature{margin:22px 0 0;background:var(--navy);color:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.feature-tag{display:inline-block;margin:16px 18px 0;background:var(--mustard);color:var(--navy);font-family:"Archivo",sans-serif;font-weight:900;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.feature h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.25rem;line-height:1.25;margin:10px 18px 4px}
+.feature p{margin:0 18px 14px;color:rgba(255,255,255,.82);font-size:.95rem;font-weight:600}
+.feature .feature-price{margin:0 18px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.feature .feature-price .old{color:rgba(255,255,255,.65);text-decoration:line-through;font-weight:700}
+.feature .feature-price .now{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.9rem;line-height:1}
+.feature .feature-price .off{background:var(--mustard);color:var(--navy);font-weight:900;font-size:.88rem;padding:4px 10px;border-radius:999px}
+.feature .buy{margin:0 18px 18px;background:var(--mustard);color:var(--navy)}
+
+/* ---------- Como encontrar ---------- */
+.how{margin:16px 0 0;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.how h2{font-family:"Archivo",sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--ink-soft)}
 .how ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .how li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;font-weight:600}
 .how .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mustard);color:var(--navy);font-family:"Archivo",sans-serif;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .how code{font-family:"Archivo",sans-serif;font-weight:900;background:var(--mustard);color:var(--navy);padding:1px 8px;border-radius:7px;font-size:.9em;white-space:nowrap}
+
+/* ---------- Busca / filtros (fixos no topo ao rolar) ---------- */
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:18px 0 10px}
 .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+.search:focus-within{border-color:var(--mustard);box-shadow:0 0 0 3px rgba(242,169,0,.25)}
 .search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;width:100%;min-height:48px}
 .search input::placeholder{color:var(--ink-soft);font-weight:600}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{font:inherit;font-weight:800;font-size:.86rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.count{margin:14px 2px 0;font-size:.88rem;font-weight:700;color:var(--ink-soft)}
+.progress{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--mustard);border-radius:999px;transition:width .3s ease}
+.count{margin:10px 2px 0;font-size:.88rem;font-weight:700;color:var(--ink-soft)}
 .count strong{color:var(--ink)}
+
+/* ---------- Lista ---------- */
 .list{display:grid;gap:16px;margin-top:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .card{animation:none} html{scroll-behavior:auto} }
 .card-top{background:var(--navy);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:14px}
 .card-top .code{flex:none;width:64px;height:64px;border-radius:16px;background:var(--mustard);color:var(--navy);font-family:"Archivo",sans-serif;font-weight:900;font-size:1.35rem;display:flex;align-items:center;justify-content:center}
 .card-top .cat{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);margin:0 0 2px}
 .card-top h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.15rem;line-height:1.2;margin:0}
+.new-badge{display:inline-block;margin-left:6px;vertical-align:middle;background:var(--mustard);color:var(--navy);font-family:"Archivo",sans-serif;font-weight:900;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
 .card-body{padding:16px 18px 18px}
 .card-desc{margin:0 0 12px;color:var(--ink-soft);font-size:.95rem;font-weight:600}
 .rating{font-size:.9rem;font-weight:700;color:var(--ink-soft);margin:0 0 14px}
@@ -70,12 +96,25 @@ h1 .fuga{color:var(--mustard-dark)}
 .copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;min-width:52px}
 .copy.done{border-color:var(--green);color:var(--green)}
 .card-meta{margin:12px 0 0;font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+
+/* ---------- Carregamento ao rolar ---------- */
+.sentinel{min-height:1px}
+.loading{display:none;text-align:center;padding:22px 0 6px;color:var(--ink-soft);font-weight:800;font-size:.92rem}
+.loading.show{display:block}
+.loading .dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.more-btn{display:none;width:100%;margin-top:18px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:14px 16px;min-height:52px}
+.more-btn.show{display:block}
+.end-note{display:none;text-align:center;margin-top:22px;color:var(--ink-soft);font-weight:700;font-size:.9rem}
+.end-note.show{display:block}
 .empty{display:none;text-align:center;padding:38px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);font-weight:700}
 .empty strong{display:block;color:var(--ink);font-family:"Archivo",sans-serif;font-size:1.1rem;margin-bottom:4px}
 .empty.show{display:block}
 footer{margin-top:34px;text-align:center;color:var(--ink-soft);font-size:.85rem;font-weight:600}
 footer .foot-brand{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;color:var(--ink);letter-spacing:.02em}
 footer p{margin:6px auto 0;max-width:46ch}
+.top-btn{position:fixed;right:16px;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);display:none;align-items:center;justify-content:center}
+.top-btn.show{display:flex}
 @media (min-width:560px){ h1{font-size:2.4rem} }
 </style>
 </head>
@@ -88,6 +127,8 @@ footer p{margin:6px auto 0;max-width:46ch}
     <p class="tagline">Todos os achados em um só lugar. <strong>Cada achado tem um número</strong> — é por ele que você encontra o link aqui.</p>
   </header>
 
+  <section class="feature" id="feature" aria-label="Achado mais recente"></section>
+
   <section class="how" aria-label="Como encontrar um produto">
     <h2>Viu um produto no post ou no reel?</h2>
     <ol>
@@ -99,18 +140,24 @@ footer p{margin:6px auto 0;max-width:46ch}
 
   <div class="tools">
     <label class="search">
+      <span aria-hidden="true">🔍</span>
       <input id="q" type="search" inputmode="search" placeholder="Buscar pelo número ou nome — ex.: 001, picador…" aria-label="Buscar achado pelo número ou nome" />
     </label>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
     <p class="count" id="count" aria-live="polite"></p>
   </div>
 
   <main>
     <div class="list" id="list"></div>
+    <div class="loading" id="loading">Carregando mais achados<span class="dots"></span></div>
+    <button class="more-btn" id="moreBtn" type="button">Ver mais achados ↓</button>
+    <p class="end-note" id="endNote">Você chegou ao fim — por enquanto 😉<br />Novos achados entram todos os dias ao meio-dia e às 19h45.</p>
     <div class="empty" id="empty">
       <strong>Nenhum achado por aqui</strong>
       Nada bate com essa busca ou categoria. Limpe a busca para ver todos os achados.
     </div>
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
   </main>
 
   <footer>
@@ -118,11 +165,14 @@ footer p{margin:6px auto 0;max-width:46ch}
     <p>Preços conferidos em 10 de dezembro de 2026. Ofertas da Shopee são por tempo limitado: o valor pode mudar ou o produto esgotar a qualquer momento.</p>
   </footer>
 </div>
+<button class="top-btn" id="topBtn" type="button" aria-label="Voltar ao topo">↑</button>
 
 <script>
 // Para adicionar um produto novo: copie um bloco desta lista e coloque-o no
 // topo, trocando número, nome, preços, avaliação e o link de afiliado.
-// A busca, as categorias e a contagem se atualizam sozinhas.
+// A busca, as categorias, o destaque e a contagem se atualizam sozinhos.
+// A lista mostra 10 achados por vez e carrega o restante ao rolar a página.
+var PAGE_SIZE = 10;
 var PRODUCTS = [
   {
     code: "011",
@@ -221,11 +271,36 @@ var emptyEl = document.getElementById("empty");
 var countEl = document.getElementById("count");
 var chipsEl = document.getElementById("chips");
 var qEl = document.getElementById("q");
+var progressBar = document.getElementById("progressBar");
+var loadingEl = document.getElementById("loading");
+var moreBtn = document.getElementById("moreBtn");
+var endNote = document.getElementById("endNote");
+var sentinel = document.getElementById("sentinel");
+var topBtn = document.getElementById("topBtn");
+var featureEl = document.getElementById("feature");
 var activeCat = "Todos";
+var filtered = PRODUCTS.slice();
+var visible = 0;
+var loading = false;
 
 function fmt(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function isNew(p){ return p.added.indexOf("10 de dez") === 0; }
+
+function renderFeature(){
+  var p = PRODUCTS[0];
+  if (!p) { featureEl.style.display = "none"; return; }
+  var off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+  featureEl.innerHTML =
+    '<span class="feature-tag">✦ Achado mais recente</span>' +
+    '<h2>#' + p.code + ' — ' + esc(p.name) + '</h2>' +
+    '<p>' + esc(p.desc) + '</p>' +
+    '<div class="feature-price">' + (p.oldPrice ? '<span class="old">' + fmt(p.oldPrice) + '</span>' : '') +
+    '<span class="now">' + (p.pricePrefix ? "<small>" + esc(p.pricePrefix) + "</small>" : "") + fmt(p.price) + '</span>' +
+    (p.oldPrice ? '<span class="off">−' + off + '%</span>' : '') + '</div>' +
+    '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener sponsored">Comprar na Shopee ↗</a>';
+}
 
 function cardHTML(p){
   var off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
@@ -234,7 +309,7 @@ function cardHTML(p){
   '<article class="card" data-code="' + p.code + '">' +
     '<div class="card-top"><span class="code">#' + p.code + '</span><div>' +
       '<p class="cat">' + esc(p.category) + ' · Achado #' + p.code + '</p>' +
-      '<h3>' + esc(p.name) + '</h3></div></div>' +
+      '<h3>' + esc(p.name) + (isNew(p) ? '<span class="new-badge">Novo</span>' : '') + '</h3></div></div>' +
     '<div class="card-body">' +
       '<p class="card-desc">' + esc(p.desc) + '</p>' +
       '<p class="rating">★ <strong>' + p.rating + '</strong>' + (p.reviews ? ' · ' + esc(p.reviews) + ' na Shopee' : ' na Shopee') + '</p>' +
@@ -256,26 +331,56 @@ function buildChips(){
     return '<button class="chip" type="button" data-cat="' + c + '" aria-pressed="' + (c === activeCat) + '">' + c + '</button>';
   }).join("");
   Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(btn){
-    btn.addEventListener("click", function(){ activeCat = btn.getAttribute("data-cat"); buildChips(); render(); });
+    btn.addEventListener("click", function(){ activeCat = btn.getAttribute("data-cat"); buildChips(); applyFilter(); });
   });
 }
 
-function render(){
+function applyFilter(){
   var q = norm(qEl.value).replace("#", "").trim();
-  var shown = PRODUCTS.filter(function(p){
+  filtered = PRODUCTS.filter(function(p){
     var catOk = activeCat === "Todos" || p.category === activeCat;
     if (!catOk) return false;
     if (!q) return true;
     return norm(p.code + " " + p.name + " " + p.category + " " + p.desc).indexOf(q) !== -1;
   });
-  listEl.innerHTML = shown.map(cardHTML).join("");
-  emptyEl.classList.toggle("show", shown.length === 0);
-  countEl.innerHTML = shown.length === PRODUCTS.length
-    ? "<strong>" + PRODUCTS.length + " achados</strong> no ar, do mais recente para o mais antigo"
-    : "<strong>" + shown.length + "</strong> de " + PRODUCTS.length + " achados aparecendo";
-  Array.prototype.forEach.call(listEl.querySelectorAll("[data-copy]"), function(btn){
-    btn.addEventListener("click", function(){ copyLink(btn); });
-  });
+  visible = 0;
+  listEl.innerHTML = "";
+  emptyEl.classList.toggle("show", filtered.length === 0);
+  loadMore();
+}
+
+function updateCount(){
+  var total = PRODUCTS.length;
+  var pct = total ? Math.round((visible / total) * 100) : 0;
+  progressBar.style.width = pct + "%";
+  if (filtered.length === total && visible < total) {
+    countEl.innerHTML = "Mostrando <strong>" + visible + " de " + total + " achados</strong> — role para carregar o restante";
+  } else if (filtered.length === total) {
+    countEl.innerHTML = "<strong>" + total + " achados</strong> no ar, do mais recente para o mais antigo";
+  } else {
+    countEl.innerHTML = "Mostrando <strong>" + visible + "</strong> de <strong>" + filtered.length + "</strong> achados (de " + total + " no total)";
+  }
+  moreBtn.classList.toggle("show", visible < filtered.length && filtered.length > 0);
+  endNote.classList.toggle("show", visible >= filtered.length && filtered.length > 0);
+}
+
+function loadMore(){
+  if (loading || visible >= filtered.length) { updateCount(); return; }
+  loading = true;
+  loadingEl.classList.add("show");
+  setTimeout(function(){
+    var next = filtered.slice(visible, visible + PAGE_SIZE);
+    var html = next.map(cardHTML).join("");
+    listEl.insertAdjacentHTML("beforeend", html);
+    visible += next.length;
+    Array.prototype.forEach.call(listEl.querySelectorAll("[data-copy]:not([data-bound])"), function(btn){
+      btn.setAttribute("data-bound", "1");
+      btn.addEventListener("click", function(){ copyLink(btn); });
+    });
+    loading = false;
+    loadingEl.classList.remove("show");
+    updateCount();
+  }, 250);
 }
 
 function copyLink(btn){
@@ -297,9 +402,23 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 
-qEl.addEventListener("input", render);
+// Carrega o restante ao chegar perto do fim da lista; o botão é o plano B.
+if ("IntersectionObserver" in window) {
+  var observer = new IntersectionObserver(function(entries){
+    if (entries[0].isIntersecting) loadMore();
+  }, { rootMargin: "600px 0px" });
+  observer.observe(sentinel);
+}
+moreBtn.addEventListener("click", loadMore);
+qEl.addEventListener("input", applyFilter);
+window.addEventListener("scroll", function(){
+  topBtn.classList.toggle("show", window.scrollY > 900);
+}, { passive: true });
+topBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+renderFeature();
 buildChips();
-render();
+applyFilter();
 </script>
 </body>
 </html>
