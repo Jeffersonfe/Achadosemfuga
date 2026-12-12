@@ -162,7 +162,7 @@ footer p{margin:6px auto 0;max-width:46ch}
 
   <footer>
     <span class="foot-brand">Achados em Fuga</span>
-    <p>Preços conferidos em 11 de dezembro de 2026. Ofertas da Shopee são por tempo limitado: o valor pode mudar ou o produto esgotar a qualquer momento.</p>
+    <p>Preços conferidos em 12 de dezembro de 2026. Ofertas da Shopee são por tempo limitado: o valor pode mudar ou o produto esgotar a qualquer momento.</p>
   </footer>
 </div>
 <button class="top-btn" id="topBtn" type="button" aria-label="Voltar ao topo">↑</button>
@@ -174,6 +174,22 @@ footer p{margin:6px auto 0;max-width:46ch}
 // A lista mostra 10 achados por vez e carrega o restante ao rolar a página.
 var PAGE_SIZE = 10;
 var PRODUCTS = [
+  {
+    code: "019",
+    name: "Fone M10 TWS Bluetooth",
+    desc: "Fone Bluetooth sem fio com estojo de carregamento, som potente e bateria para o dia todo — ideal para treino, trabalho e transporte.",
+    category: "Áudio",
+    price: 19.99, oldPrice: 70.00, rating: "4,7", reviews: "10 mil+ vendidos",
+    url: "https://s.shopee.com.br/4qHvTVRIOO", added: "12 de dez. de 2026"
+  },
+  {
+    code: "018",
+    name: "Jogo de Lençol 400 Fios",
+    desc: "Jogo de lençol 400 fios macio e confortável para renovar a cama gastando pouco. Preço anunciado no tamanho berço, 2 peças; outros tamanhos têm valores diferentes.",
+    category: "Casa",
+    price: 15.90, oldPrice: null, rating: "4,9", reviews: "2 milhões+ vendidos",
+    url: "https://s.shopee.com.br/1qeJtx4oBR", added: "12 de dez. de 2026"
+  },
   {
     code: "017",
     name: "Liquidificador Britânia 2,6L 900W 220V",
@@ -334,7 +350,7 @@ var loading = false;
 function fmt(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 function norm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function isNew(p){ return p.added.indexOf("11 de dez") === 0; }
+function isNew(p){ return p.added.indexOf("12 de dez") === 0; }
 
 function renderFeature(){
   var p = PRODUCTS[0];
